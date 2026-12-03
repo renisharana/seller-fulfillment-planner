@@ -55,7 +55,7 @@ Seller metrics use one row per order–seller pair. This avoids counting a multi
 
 ## Run locally
 
-Use Python 3 and install the dependencies. For a local analysis run, place the seven Olist CSV files in `data/`; if they are missing, the app downloads the licensed archive attached to the project release. The CSVs are kept out of the Git repository.
+Use Python 3 and install the dependencies. If the seven Olist CSVs are not present in `data/`, the app downloads the compressed files on first run from a public mirror of Olist's Kaggle dataset. The data are kept out of this Git repository and remain under Olist's CC BY-NC-SA 4.0 licence. The mirror's README documents the source and file-level attribution: [dataset mirror](https://github.com/labzinho/dataset-olist).
 
 ```bash
 python -m venv .venv

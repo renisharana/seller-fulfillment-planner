@@ -2,6 +2,8 @@
 
 A seller-operations dashboard and product proposal built on the public [Olist Brazilian E-Commerce dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). It helps marketplace teams identify seller dispatch risk, separate dispatch delays from transit delays, and decide where to start with seller tooling and platform fulfillment.
 
+[Open the live dashboard →](https://seller-fulfillment-planner-renisha.streamlit.app) · [Read the product brief](PRODUCT_BRIEF.md)
+
 ## The decision in brief
 
 The dataset contains 100,010 order–seller pairs from 99,441 orders and 3,095 sellers. Against the reference thresholds used in this analysis, 356 of 634 sellers with at least 30 orders miss the late-dispatch benchmark, while only 9 miss the on-time-delivery benchmark. That points to a seller-visibility problem.
@@ -55,7 +57,7 @@ Seller metrics use one row per order–seller pair. This avoids counting a multi
 
 ## Run locally
 
-Use Python 3 and install the dependencies. If the seven Olist CSVs are not present in `data/`, the app downloads the compressed files on first run from a public mirror of Olist's Kaggle dataset. The data are kept out of this Git repository and remain under Olist's CC BY-NC-SA 4.0 licence. The mirror's README documents the source and file-level attribution: [dataset mirror](https://github.com/labzinho/dataset-olist).
+Use Python 3 and install the dependencies. If the seven Olist CSVs are not present in `data/`, the app downloads the compressed files on first run from a public mirror of Olist's Kaggle dataset, so the first start may take longer. The data are kept out of this Git repository and remain under Olist's CC BY-NC-SA 4.0 licence. The mirror's README documents the source and file-level attribution: [dataset mirror](https://github.com/labzinho/dataset-olist).
 
 ```bash
 python -m venv .venv

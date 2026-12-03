@@ -20,6 +20,10 @@ st.markdown("""
 html, body, [class*="st-"], button, input {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
 }
+/* Keep Streamlit's Material Symbols ligatures from inheriting the UI font. */
+[data-testid="stIconMaterial"] {
+  font-family: "Material Symbols Rounded" !important;
+}
 [data-testid="stAppViewContainer"] { background: var(--sfp-paper); color: var(--sfp-ink); }
 [data-testid="stSidebar"] { background: #fbfbfd; border-right: 1px solid var(--sfp-line); }
 [data-testid="stMetric"] {

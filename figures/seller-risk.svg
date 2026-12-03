@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+<title id="title">Seller dispatch risk</title><desc id="desc">Among 634 sellers with enough order history, 368 are at risk. 356 fail the dispatch benchmark, 9 fail the delivery benchmark, and 28 fail the cancellation proxy.</desc>
+<rect width="1200" height="440" rx="24" fill="#f6f7f9"/>
+<text x="56" y="68" fill="#182433" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700">Dispatch is the clearest seller-level risk</text>
+<text x="56" y="105" fill="#586575" font-family="Arial,Helvetica,sans-serif" font-size="17">Seller cohort: 634 sellers with at least 30 orders • analysis benchmarks</text>
+<g font-family="Arial,Helvetica,sans-serif">
+<rect x="56" y="145" width="258" height="190" rx="16" fill="#ffffff" stroke="#e3e7ec"/><text x="82" y="220" fill="#182433" font-size="58" font-weight="700">368</text><text x="82" y="258" fill="#182433" font-size="19" font-weight="600">At risk</text><text x="82" y="290" fill="#687586" font-size="15">58.0% of judged sellers</text>
+<rect x="338" y="145" width="258" height="190" rx="16" fill="#ffffff" stroke="#e3e7ec"/><text x="364" y="220" fill="#c84555" font-size="58" font-weight="700">356</text><text x="364" y="258" fill="#182433" font-size="19" font-weight="600">Fail LDR</text><text x="364" y="290" fill="#687586" font-size="15">Late dispatch is the main gap</text>
+<rect x="620" y="145" width="258" height="190" rx="16" fill="#ffffff" stroke="#e3e7ec"/><text x="646" y="220" fill="#26826f" font-size="58" font-weight="700">9</text><text x="646" y="258" fill="#182433" font-size="19" font-weight="600">Fail OTDR</text><text x="646" y="290" fill="#687586" font-size="15">Delivery benchmark separates few</text>
+<rect x="902" y="145" width="242" height="190" rx="16" fill="#ffffff" stroke="#e3e7ec"/><text x="928" y="220" fill="#596a82" font-size="58" font-weight="700">28</text><text x="928" y="258" fill="#182433" font-size="19" font-weight="600">Fail cancellation proxy</text><text x="928" y="290" fill="#687586" font-size="15">Cancellation cause is unknown</text>
+</g>
+<text x="56" y="390" fill="#687586" font-family="Arial,Helvetica,sans-serif" font-size="15">Seller groups overlap; at-risk means failing one or more benchmarks.</text>
+</svg>

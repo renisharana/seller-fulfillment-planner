@@ -23,27 +23,21 @@ For at-risk sellers, a modeled scenario that removes dispatch delay while leavin
 
 The first product step is seller visibility. A controlled pilot can then test whether fulfillment adds value beyond alerts alone. The product brief includes the proposed prioritization, pilot design, guardrails, and open questions.
 
-## Dashboard
+## Analysis visuals
 
-The Streamlit app brings the analysis into six views: marketplace overview, seller scorecard, seller detail, fulfillment opportunity, restock planning, and complaint themes.
+The app puts the analysis into six views: marketplace overview, seller scorecard, seller detail, fulfillment opportunity, restock planning, and complaint themes. These figures summarize the product decision behind the dashboard.
 
-### Seller scorecard
+### Seller dispatch risk
 
-![Seller scorecard](screenshots/scorecard.png)
+![Seller risk summary](figures/seller-risk.svg)
 
-Shows seller-level performance against the analysis benchmarks and lets the user filter the at-risk group.
+### Fulfillment scenario
 
-### Fulfillment opportunity
+![Fulfillment counterfactual](figures/fulfillment-scenario.svg)
 
-![Fulfillment opportunity](screenshots/fbt-opportunity.png)
+### Late-delivery attribution
 
-Models the effect of removing dispatch delay while keeping transit time unchanged.
-
-### Buyer complaints
-
-![Complaint themes](screenshots/complaint-themes.png)
-
-Groups low-score review comments by theme using keyword matching; sample precision is reported in the analysis outputs.
+![Late-delivery attribution](figures/late-delivery-attribution.svg)
 
 ## How the analysis works
 
@@ -61,7 +55,7 @@ Seller metrics use one row per order–seller pair. This avoids counting a multi
 
 ## Run locally
 
-Use Python 3, install the dependencies, and place the seven Olist CSV files in `data/` (the dataset files are not stored in this repository).
+Use Python 3 and install the dependencies. For a local analysis run, place the seven Olist CSV files in `data/`; if they are missing, the app downloads the licensed archive attached to the project release. The CSVs are kept out of the Git repository.
 
 ```bash
 python -m venv .venv
@@ -71,7 +65,7 @@ python report.py
 streamlit run app.py
 ```
 
-Download the dataset from [Olist Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). The `report.py` command prints the headline metrics and writes the seller scorecard under `outputs/`.
+The dataset originates from [Olist Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). The `report.py` command prints the headline metrics and writes the seller scorecard under `outputs/`.
 
 ## Repository guide
 

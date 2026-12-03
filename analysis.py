@@ -6,11 +6,46 @@ few orders contain items from more than one seller.
 """
 from pathlib import Path
 from statistics import NormalDist
+from urllib.request import urlopen
+import gzip
+import shutil
 
 import numpy as np
 import pandas as pd
 
 DATA_DIR = Path(__file__).parent / "data"
+DATA_FILES = (
+    "olist_customers_dataset.csv",
+    "olist_order_items_dataset.csv",
+    "olist_order_reviews_dataset.csv",
+    "olist_orders_dataset.csv",
+    "olist_products_dataset.csv",
+    "olist_sellers_dataset.csv",
+    "product_category_name_translation.csv",
+)
+DATA_MIRROR = "https://raw.githubusercontent.com/labzinho/dataset-olist/main/data"
+
+
+def ensure_data(data_dir=DATA_DIR):
+    """Use local Olist CSVs or retrieve the missing files from the public mirror."""
+    d = Path(data_dir)
+    d.mkdir(parents=True, exist_ok=True)
+    for name in DATA_FILES:
+        target = d / name
+        if target.is_file():
+            continue
+        compressed_name = f"{name}.gz"
+        url = f"{DATA_MIRROR}/{compressed_name}"
+        try:
+            with urlopen(url, timeout=60) as response, gzip.GzipFile(fileobj=response) as source:
+                with target.open("wb") as output:
+                    shutil.copyfileobj(source, output)
+        except Exception as exc:
+            target.unlink(missing_ok=True)
+            raise RuntimeError(
+                f"Could not download {name} from the public Olist data mirror. "
+                "Check your internet connection or place the CSV in the data/ folder."
+            ) from exc
 
 # TikTok Shop seller standards used as benchmarks
 MAX_LDR = 0.04       # Late Dispatch Rate at or below 4%
@@ -34,6 +69,7 @@ DATE_COLS = [
 def load_data(data_dir=DATA_DIR):
     """Read the Olist CSVs into a dict of DataFrames."""
     d = Path(data_dir)
+    ensure_data(d)
     orders = pd.read_csv(d / "olist_orders_dataset.csv", parse_dates=DATE_COLS)
     items = pd.read_csv(d / "olist_order_items_dataset.csv", parse_dates=["shipping_limit_date"])
     reviews = pd.read_csv(d / "olist_order_reviews_dataset.csv")
